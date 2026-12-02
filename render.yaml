@@ -16,9 +16,9 @@ projects:
                 value: s3
               - key: S3_PREFIX
                 value: workspaces/
-              # The bucket's region. us-west-2 is Oregon, next to these services.
+              # The bucket's region. eu-west-2 is London, closest to these Frankfurt services.
               - key: S3_REGION
-                value: us-west-2
+                value: eu-west-2
               - key: DEFAULT_MONTHLY_AI_CAP_USD
                 value: "5"
               - key: SCAN_INTERVAL_HOURS
@@ -27,7 +27,7 @@ projects:
         databases:
           - name: jobflow-db
             plan: basic-256mb
-            region: oregon
+            region: frankfurt
             postgresMajorVersion: "16"
 
         services:
@@ -35,7 +35,7 @@ projects:
           - type: web
             name: jobflow-app
             runtime: docker
-            region: oregon
+            region: frankfurt
             plan: starter
             dockerfilePath: ./jobflow/Dockerfile
             dockerContext: .
@@ -75,7 +75,7 @@ projects:
           - type: pserv
             name: jobflow-webhost
             runtime: docker
-            region: oregon
+            region: frankfurt
             plan: standard
             dockerfilePath: ./jobflow/Dockerfile
             dockerContext: .
@@ -116,7 +116,7 @@ projects:
           - type: worker
             name: jobflow-worker
             runtime: docker
-            region: oregon
+            region: frankfurt
             plan: starter
             dockerfilePath: ./jobflow/Dockerfile
             dockerContext: .
@@ -153,7 +153,7 @@ projects:
           - type: cron
             name: jobflow-scan-schedule
             runtime: docker
-            region: oregon
+            region: frankfurt
             plan: starter
             schedule: "0 * * * *"
             dockerfilePath: ./jobflow/Dockerfile
